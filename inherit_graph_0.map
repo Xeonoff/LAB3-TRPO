@@ -1,0 +1,5 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_slice.html" title="Шаблонный класс динамического массива с автоматическим расширением" alt="" coords="5,13,148,40"/>
+<area shape="rect" id="Node000001" href="$class_unique_slice.html" title="Производный класс от Slice для хранения только уникальных элементов" alt="" coords="196,5,335,48"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="163,24,195,24,195,29,163,29"/>
+</map>
