@@ -161,8 +161,9 @@ Slice< stored_type > Class Template Reference\par \pard\plain
 {\f2 #include <slice.h>}}\par
 Inheritance diagram for Slice< stored_type >:{
 \pard\plain 
-\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "class_slice.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "class_slice__inherit__graph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
 }
+\par
 \pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
 Public Member Functions\par
 \pard\plain 
@@ -170,10 +171,25 @@ Public Member Functions\par
 {
 \pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
 {\b Slice} ()\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Конструктор по умолчанию }{
+}\par
+}\par}
 \pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
 {\b Slice} (const {\b Slice} &)\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Конструктор копирования }{
+}\par
+}\par}
 \pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
 {\b ~Slice} ()\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Деструктор }{
+}\par
+}\par}
 \pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
 void {\b append} (stored_type element)\par
 {
@@ -225,19 +241,21 @@ class Slice< stored_type >\par
 }
 
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
-{\par
+Аналог std::vector с базовой функциональностью. Автоматически расширяется при добавлении элементов.  {\par
 {\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Template Parameters\par}
 \pard\plain \s80\li0\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
 \clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx2187
 \clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx8748
 \pard \widctlpar\intbl\adjustright
-{{\i stored_type} \cell }{Тип элементов массива\cell }
+{{\i stored_type} \cell }{Тип элементов массива \cell }
 {\row }
 }
-Аналог std::vector с базовой функциональностью. Автоматически расширяется при добавлении элементов. \par
-}{
-Definition at line {\b 20} of file {\b slice.h}.}\par
+{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Author\par}\pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+Малютин И.Д. \par
+}}}{
+Definition at line {\b 24} of file {\b slice.h}.}\par
 }
 {\pard\widctlpar\brdrb\brdrs\brdrw5\brsp20 \adjustright \par}
 {\bkmkstart AAAAAAAAAS}
@@ -257,19 +275,33 @@ template<typename stored_type> {\b Slice}< stored_type >{\b ::Slice} ()}}
 \pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
 \par
 {
-Definition at line {\b 41} of file {\b slice.h}.}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Конструктор по умолчанию }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Создает массив с начальной емкостью 32 элемента {\par
+{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Exceptions\par}
+\pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx2187
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx8748
+\pard \widctlpar\intbl\adjustright
+{{\i std::bad_alloc} \cell }{При невозможности выделить память \cell }
+{\row }
+}
+}{
+Definition at line {\b 63} of file {\b slice.h}.}\par
 {
 \par
-\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00042 \{\par
-00043     {\cf17 const} {\cf18 int} initial_size = 32;\par
-00044     array = (stored_type *)malloc(initial_size * {\cf17 sizeof}(stored_type));\par
-00045     {\cf19 if} (array == {\cf17 nullptr})\par
-00046     \{\par
-00047         {\cf19 throw} std::bad_alloc();\par
-00048     \}\par
-00049     used = 0;\par
-00050     size = initial_size;\par
-00051 \}\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00064 \{\par
+00065     {\cf17 const} {\cf18 int} initial_size = 32;\par
+00066     array = (stored_type *)malloc(initial_size * {\cf17 sizeof}(stored_type));\par
+00067     {\cf19 if} (array == {\cf17 nullptr})\par
+00068     \{\par
+00069         {\cf19 throw} std::bad_alloc();\par
+00070     \}\par
+00071     used = 0;\par
+00072     size = initial_size;\par
+00073 \}\par
 }
 {
 \ql
@@ -277,6 +309,10 @@ References {\b array}, {\b size}, and {\b used}.}\par
 {
 \ql
 Referenced by {\b Slice()}.}\par
+Here is the caller graph for this function:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "class_slice_a1389071618ab2c591abe55a7b8aa7bb2_icgraph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
 }
 {\xe \v Slice\:Slice< stored_type >}
 {\xe \v Slice< stored_type >\:Slice}
@@ -290,26 +326,53 @@ template<typename stored_type> {\b Slice}< stored_type >{\b ::Slice} (const {\b 
 \pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
 \par
 {
-Definition at line {\b 54} of file {\b slice.h}.}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Конструктор копирования }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Создает копию существующего массива {\par
+{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Parameters\par}
+\pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx2187
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx8748
+\pard \widctlpar\intbl\adjustright
+{{\i that} \cell }{Объект для копирования \cell }
+{\row }
+}
+{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Exceptions\par}
+\pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx2187
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx8748
+\pard \widctlpar\intbl\adjustright
+{{\i std::bad_alloc} \cell }{При невозможности выделить память \cell }
+{\row }
+}
+}{
+Definition at line {\b 76} of file {\b slice.h}.}\par
 {
 \par
-\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00055 \{\par
-00056     array = (stored_type *)malloc(that.used * {\cf17 sizeof}(stored_type));\par
-00057     {\cf19 if} (array == {\cf17 nullptr})\par
-00058     \{\par
-00059         {\cf19 throw} std::bad_alloc();\par
-00060     \}\par
-00061     {\cf19 for} ({\cf18 int} i = 0; i < that.used; ++i)\par
-00062     \{\par
-00063         this->array[i] = that.array[i];\par
-00064     \}\par
-00065     this->used = that.used;\par
-00066     this->size = that.used;\par
-00067 \};\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00077 \{\par
+00078     array = (stored_type *)malloc(that.used * {\cf17 sizeof}(stored_type));\par
+00079     {\cf19 if} (array == {\cf17 nullptr})\par
+00080     \{\par
+00081         {\cf19 throw} std::bad_alloc();\par
+00082     \}\par
+00083     {\cf19 for} ({\cf18 int} i = 0; i < that.used; ++i)\par
+00084     \{\par
+00085         this->array[i] = that.array[i];\par
+00086     \}\par
+00087     this->used = that.used;\par
+00088     this->size = that.used;\par
+00089 \};\par
 }
 {
 \ql
 References {\b array}, {\b size}, {\b Slice()}, and {\b used}.}\par
+Here is the call graph for this function:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "class_slice_aea9c065195c7db80caaabb95b6fde6dc_cgraph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
 }
 {\xe \v ~Slice\:Slice< stored_type >}
 {\xe \v Slice< stored_type >\:~Slice}
@@ -323,12 +386,17 @@ template<typename stored_type> {\b Slice}< stored_type >::~{\b Slice} ()}}
 \pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
 \par
 {
-Definition at line {\b 88} of file {\b slice.h}.}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Деструктор }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Освобождает выделенную память \par
+}{
+Definition at line {\b 110} of file {\b slice.h}.}\par
 {
 \par
-\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00089 \{\par
-00090     free(array);\par
-00091 \}\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00111 \{\par
+00112     free(array);\par
+00113 \}\par
 }
 {
 \ql
@@ -355,7 +423,7 @@ template<typename stored_type> void {\b Slice}< stored_type >::append (stored_ty
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Добавление элемента в массив }}\par
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
-{\par
+Автоматически расширяет массив при необходимости {\par
 {\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Parameters\par}
 \pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
@@ -375,24 +443,24 @@ Exceptions\par}
 {\row }
 }
 }{
-Definition at line {\b 70} of file {\b slice.h}.}\par
+Definition at line {\b 92} of file {\b slice.h}.}\par
 {
 \par
-\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00071 \{\par
-00072     {\cf19 if} (used == size)\par
-00073     \{\par
-00074         {\cf18 int} required_size = size * 2;\par
-00075         {\cf17 auto} new_array = (stored_type *)realloc(array, required_size * {\cf17 sizeof}(stored_type));\par
-00076         {\cf19 if} (new_array == {\cf17 nullptr})\par
-00077         \{\par
-00078             {\cf19 throw} std::bad_alloc();\par
-00079         \}\par
-00080         array = new_array;\par
-00081         size = required_size;\par
-00082     \}\par
-00083     array[used] = element;\par
-00084     ++used;\par
-00085 \}\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00093 \{\par
+00094     {\cf19 if} (used == size)\par
+00095     \{\par
+00096         {\cf18 int} required_size = size * 2;\par
+00097         {\cf17 auto} new_array = (stored_type *)realloc(array, required_size * {\cf17 sizeof}(stored_type));\par
+00098         {\cf19 if} (new_array == {\cf17 nullptr})\par
+00099         \{\par
+00100             {\cf19 throw} std::bad_alloc();\par
+00101         \}\par
+00102         array = new_array;\par
+00103         size = required_size;\par
+00104     \}\par
+00105     array[used] = element;\par
+00106     ++used;\par
+00107 \}\par
 }
 {
 \ql
@@ -400,6 +468,10 @@ References {\b array}, {\b size}, and {\b used}.}\par
 {
 \ql
 Referenced by {\b UniqueSlice< stored_type >::append_unique()}, {\b intersection_search()}, and {\b main()}.}\par
+Here is the caller graph for this function:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "class_slice_a6c8490b3899fdd4ab727f585eaaae3de_icgraph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
 }
 {\pard\widctlpar\brdrb\brdrs\brdrw5\brsp20 \adjustright \par}
 {\bkmkstart AAAAAAAAAY}
@@ -422,7 +494,7 @@ template<typename stored_type> stored_type* {\b Slice}< stored_type >::array}}
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Указатель на массив элементов }}\par
 {
-Definition at line {\b 23} of file {\b slice.h}.}\par
+Definition at line {\b 27} of file {\b slice.h}.}\par
 {
 \ql
 Referenced by {\b append()}, {\b UniqueSlice< stored_type >::contains()}, {\b intersection_search()}, {\b Slice()}, {\b Slice()}, and {\b ~Slice()}.}\par
@@ -442,7 +514,7 @@ template<typename stored_type> int {\b Slice}< stored_type >::size}}
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Общий размер выделенной памяти }}\par
 {
-Definition at line {\b 25} of file {\b slice.h}.}\par
+Definition at line {\b 29} of file {\b slice.h}.}\par
 {
 \ql
 Referenced by {\b append()}, {\b Slice()}, and {\b Slice()}.}\par
@@ -462,7 +534,7 @@ template<typename stored_type> int {\b Slice}< stored_type >::used}}
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Количество используемых элементов }}\par
 {
-Definition at line {\b 24} of file {\b slice.h}.}\par
+Definition at line {\b 28} of file {\b slice.h}.}\par
 {
 \ql
 Referenced by {\b append()}, {\b UniqueSlice< stored_type >::contains()}, {\b intersection_search()}, {\b Slice()}, and {\b Slice()}.}\par

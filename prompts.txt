@@ -1,0 +1,233 @@
+Что реализовывается в этом коде?
+#include <iostream>
+using namespace std;
+template<typename stored_type>
+class Slice {
+public:
+    stored_type* array;
+    int used;
+    int size;
+
+    Slice();
+
+    Slice(const Slice&);
+
+    ~Slice();
+
+    void append(stored_type element);
+};
+
+template<typename stored_type>
+Slice<stored_type>::Slice() {
+    const int initial_size = 32;
+    array = (stored_type*)malloc(initial_size * sizeof(stored_type));
+    if (array == nullptr) {
+        throw std::bad_alloc();
+    }
+    used = 0;
+    size = initial_size;
+}
+
+template<typename stored_type>
+Slice<stored_type>::Slice(const Slice& that) {
+    array = (stored_type*)malloc(that.used * sizeof(stored_type));
+    if (array == nullptr) {
+        throw std::bad_alloc();
+    }
+    for (int i = 0; i < that.used; ++i) {
+        this->array[i] = that.array[i];
+    }
+    this->used = that.used;
+    this->used = that.used;
+};
+
+template<typename stored_type>
+void Slice<stored_type>::append(stored_type element) {
+    if (used == size) {
+        int required_size = size * 2;
+        auto new_array = (stored_type*)realloc(array, required_size * sizeof(stored_type));
+        if (new_array == nullptr) {
+            throw std::bad_alloc();
+        } // не портим slice, если не можем выделить память
+        array = new_array;
+        size = required_size;
+    }
+    array[used] = element;
+    ++used;
+}
+
+template<typename stored_type>
+Slice<stored_type>::~Slice() {
+    free(array);
+}
+int binary_search(const int* const array, int first_index, int after_last_index, const int searched_value) {
+    if (first_index == after_last_index) {
+        return -1;
+    }
+    else if (searched_value < array[first_index]) {
+        return -1;
+    }
+    else if (array[after_last_index - 1] < searched_value) {
+        return -1;
+    }
+    while (first_index < after_last_index) {
+        int center = first_index + (after_last_index - first_index) / 2;
+        if (searched_value <= array[center])
+            after_last_index = center;
+        else
+            first_index = center + 1;
+    }
+    if (array[after_last_index] == searched_value) {
+        return after_last_index;
+    }
+    else {
+        return -1;
+    }
+}
+Slice<int> intersection_search(
+    const Slice<int>& A,
+    const Slice<int>& B
+) {
+    Slice<int> result;
+    int left_bound = 0;
+    int after_right_bound = 1;
+    for (int i = 0; i < B.used; ++i) {
+        while (A.array[after_right_bound - 1] < B.array[i] && after_right_bound < A.used) {
+            after_right_bound = (after_right_bound * 2 > A.used) ? A.used : after_right_bound * 2;
+        }
+        int found_index = binary_search(A.array, left_bound, after_right_bound, B.array[i]);
+        if (found_index != -1) {
+            left_bound = found_index;
+            result.append(A.array[found_index]);
+        }
+    }
+    return result;
+};
+int main()
+{
+    Slice <int>A;
+    Slice <int>B;
+    int A_len = 0;
+    cin >> A_len;
+    int B_len = 0;
+    cin >> B_len;
+    int tmp = 0;
+    for (int i = 0; i < A_len; ++i) {
+        cin >> tmp;
+        A.append(tmp);
+    }
+    for (int i = 0; i < B_len; ++i) {
+        cin >> tmp;
+        B.append(tmp);
+    }
+    auto result = intersection_search(A, B);
+
+    for (int i = 0; i < result.used; ++i) {
+        cout << result.array[i];
+        if (i != result.used - 1) {
+            cout << " ";
+        }
+        else {
+            cout << endl;
+        }
+    }
+    return 0;
+}
+
+задокументируй этот код с помощью doxygen
+
+Давай поподробнее, как тут:
+Есть несколько директив, которые помогают Doxygen составить грамотную
+документацию. Вот основные:
+@brief
+\brief
+Краткое описание комментируемой сущности.
+Пример:
+@brief Функция для поиска пользователя в базе данных
+@param
+\param
+Параметры передаваемые функции.
+Пример:
+@param name Имя пользователя
+@return
+\return
+Возвращаемое функцией значение.
+Пример:
+@return Информация о пользователе
+3
+@throw
+\throw
+Исключения выбрасываемые функцией.
+Пример:
+@throw DatabaseError Если произошла ошибка при подключении
+к базе данных
+Вместо собачки @ можно использовать слэш \.
+Пример комментариев для класса:
+/**
+@brief Класс для работы с базой данных
+Осуществляет подключение к базе при создании
+и закрывает соединение при уничтожении
+*/
+class Database
+{
+public:
+/**
+@brief Конструктор
+@param connectionString Строка подключения к базе данных
+@throw ConnectionError Если подключение не удалось
+*/
+explicit Database(const std::string& connectionString);
+/**
+@brief Поиск пользователя в базе данных
+Данная функция делает выборку из базы данных
+по имени пользователя и возвращает структуру с информацией
+о нем. Ожидается, что соединение с базой данных установлено
+и пользователь существует
+@param name Имя пользователя
+@return Информация о пользователе
+@throw DatabaseError Если произошла ошибка при подключении
+к базе данных
+@throw InvalidRequest Если пользоваделя в базе не существует
+*/
+CustomerPtr GetCustomer(const std::string& name);
+};
+Для разделения краткой и детальной информации можно использовать пустую
+строку (см. выше) или запись вида:
+/// Класс для работы с базой данных
+/** Осуществляет подключение к базе при создании
+и закрывает соединение при уничтожении */
+первая строка будет краткой информацией, остальные – детальной.
+Комментарии указываются перед объектам, которые описывают.
+Для написания комментария после объекта (на той же строке) используют запись
+вида:
+Int number; ///< Комментарий
+Для комментирования на уровне проекта, а не файла служат следующие директивы:
+@mainpage Основная страница проекта, то с чего начинается просмотр документации.
+Пример:
+@mainpage Приложение для учета пользователей
+4
+@page Дополнительные страницы проекта. Я рассматриваю их как логически
+обособленные части проекта.
+Пример:
+@page Database Database
+Утилиты для работы с базой данных
+@ref Ссылки на страницы проекта, с их помощью можно организовать ссылки с
+главной страницы проекта на страницы подпроектов.
+Пример:
+@ref Database Утилиты для работы с базой данных
+Для организации четкой структуры я рекомендую в каждом подпроекте создавать
+файл description.h в котором будет директива @page, описание для чего нужен этот
+подпроект и принципы работы с ним.
+
+Провести документирование и просмотреть полученный результат (html и RTF).
+7 Продемонстрировать:
+ краткое и подробное описание класса,
+ краткое и подробное описание функций класса,
+ описание входных и выходных параметров функций,
+ описание переменных класса,
+ описание проекта,
+ описание файла (h и cpp) и добавление ссылки на файл в описание проекта.
+ описание производного класса.
+(допиши какой-нибудь производный класс от Slice для требований выше)
+
+разбей этот код на 5 файлов, 2 сурс и заголовочных файлов на каждый класс и главный cpp файл, выполняя все требования выше

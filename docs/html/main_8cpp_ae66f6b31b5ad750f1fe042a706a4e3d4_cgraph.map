@@ -1,0 +1,10 @@
+<map id="main" name="main">
+<area shape="rect" id="Node000001" title="Точка входа в программу" alt="" coords="5,31,55,57"/>
+<area shape="rect" id="Node000002" href="$class_slice.html#a6c8490b3899fdd4ab727f585eaaae3de" title="Добавление элемента в массив" alt="" coords="286,5,386,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,39,270,21,271,27,55,45"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#a8bc6494214be43163e8929b9f5a8e87f" title="Поиск пересечения двух отсортированных массивов" alt="" coords="103,56,237,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="56,46,88,52,87,57,55,51"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="216,53,275,35,276,40,217,58"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#ab33e87bb55990ced676ae01dde6eb624" title="Бинарный поиск в отсортированном массиве" alt="" coords="285,56,387,83"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="237,67,269,67,269,72,237,72"/>
+</map>

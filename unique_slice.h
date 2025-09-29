@@ -2,6 +2,8 @@
 @file unique_slice.h
 @brief Заголовочный файл класса UniqueSlice
 @details Содержит объявление производного класса от Slice для хранения уникальных элементов
+@author Малютин И.Д.
+@date 02.09.2025
 */
 
 #ifndef UNIQUE_SLICE_H
@@ -11,8 +13,18 @@
 
 /**
 @brief Производный класс от Slice для хранения только уникальных элементов
-@tparam stored_type Тип элементов массива
 @details Наследует всю функциональность Slice, но гарантирует уникальность элементов
+@image html slice_hierarchy.png "Иерархия классов: UniqueSlice наследует от Slice"
+@dot
+digraph inheritance {
+    node [shape=record, fontname=Helvetica, fontsize=10];
+    Slice [URL="\ref Slice"];
+    UniqueSlice [URL="\ref UniqueSlice"];
+    UniqueSlice -> Slice [arrowhead=onormal];
+}
+@enddot
+@tparam stored_type Тип элементов массива
+@author Малютин И.Д.
 */
 template <typename stored_type>
 class UniqueSlice : public Slice<stored_type>
@@ -20,6 +32,7 @@ class UniqueSlice : public Slice<stored_type>
 public:
     /**
     @brief Добавление элемента с проверкой уникальности
+    @brief Проверяет наличие элемента перед добавлением
     @param element Элемент для добавления
     @return true если элемент добавлен, false если элемент уже существует
     @throw std::bad_alloc При невозможности расширить память
@@ -28,6 +41,7 @@ public:
 
     /**
     @brief Проверка наличия элемента в массиве
+    @brief Линейный поиск элемента в массиве
     @param element Искомый элемент
     @return true если элемент найден, false в противном случае
     */

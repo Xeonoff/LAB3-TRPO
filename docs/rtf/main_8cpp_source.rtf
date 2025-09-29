@@ -155,102 +155,102 @@ Go to the documentation of this file.\par
 {
 \par
 \pard\plain \s40\li0\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00001 \par
-00006 \par
-00007 {\cf21 #include <iostream>}\par
-00008 {\cf21 #include "slice.h"}\par
-00009 {\cf21 #include "unique_slice.h"}\par
-00010 \par
-00011 {\cf17 using namespace }std;\par
+00008 \par
+00009 {\cf21 #include <iostream>}\par
+00010 {\cf21 #include "slice.h"}\par
+00011 {\cf21 #include "unique_slice.h"}\par
 00012 \par
-00023 {\cf18 int} binary_search({\cf17 const} {\cf18 int} *{\cf17 const} array, {\cf18 int} first_index, {\cf18 int} after_last_index, {\cf17 const} {\cf18 int} searched_value)\par
-00024 \{\par
-00025     {\cf19 if} (first_index == after_last_index)\par
-00026     \{\par
-00027         {\cf19 return} -1;\par
-00028     \}\par
-00029     {\cf19 else} {\cf19 if} (searched_value < array[first_index])\par
+00013 {\cf17 using namespace }std;\par
+00014 \par
+00027 {\cf18 int} binary_search({\cf17 const} {\cf18 int} *{\cf17 const} array, {\cf18 int} first_index, {\cf18 int} after_last_index, {\cf17 const} {\cf18 int} searched_value)\par
+00028 \{\par
+00029     {\cf19 if} (first_index == after_last_index)\par
 00030     \{\par
 00031         {\cf19 return} -1;\par
 00032     \}\par
-00033     {\cf19 else} {\cf19 if} (array[after_last_index - 1] < searched_value)\par
+00033     {\cf19 else} {\cf19 if} (searched_value < array[first_index])\par
 00034     \{\par
 00035         {\cf19 return} -1;\par
 00036     \}\par
-00037     {\cf19 while} (first_index < after_last_index)\par
+00037     {\cf19 else} {\cf19 if} (array[after_last_index - 1] < searched_value)\par
 00038     \{\par
-00039         {\cf18 int} center = first_index + (after_last_index - first_index) / 2;\par
-00040         {\cf19 if} (searched_value <= array[center])\par
-00041             after_last_index = center;\par
-00042         {\cf19 else}\par
-00043             first_index = center + 1;\par
-00044     \}\par
-00045     {\cf19 if} (array[after_last_index] == searched_value)\par
-00046     \{\par
-00047         {\cf19 return} after_last_index;\par
+00039         {\cf19 return} -1;\par
+00040     \}\par
+00041     {\cf19 while} (first_index < after_last_index)\par
+00042     \{\par
+00043         {\cf18 int} center = first_index + (after_last_index - first_index) / 2;\par
+00044         {\cf19 if} (searched_value <= array[center])\par
+00045             after_last_index = center;\par
+00046         {\cf19 else}\par
+00047             first_index = center + 1;\par
 00048     \}\par
-00049     {\cf19 else}\par
+00049     {\cf19 if} (array[after_last_index] == searched_value)\par
 00050     \{\par
-00051         {\cf19 return} -1;\par
+00051         {\cf19 return} after_last_index;\par
 00052     \}\par
-00053 \}\par
-00054 \par
-00063 Slice<int> intersection_search(\par
-00064     {\cf17 const} Slice<int> &A,\par
-00065     {\cf17 const} Slice<int> &B)\par
-00066 \{\par
-00067     Slice<int> result;\par
-00068     {\cf18 int} left_bound = 0;\par
-00069     {\cf18 int} after_right_bound = 1;\par
-00070     {\cf19 for} ({\cf18 int} i = 0; i < B.used; ++i)\par
-00071     \{\par
-00072         {\cf19 while} (A.array[after_right_bound - 1] < B.array[i] && after_right_bound < A.used)\par
-00073         \{\par
-00074             after_right_bound = (after_right_bound * 2 > A.used) ? A.used : after_right_bound * 2;\par
-00075         \}\par
-00076         {\cf18 int} found_index = binary_search(A.array, left_bound, after_right_bound, B.array[i]);\par
-00077         {\cf19 if} (found_index != -1)\par
-00078         \{\par
-00079             left_bound = found_index;\par
-00080             result.append(A.array[found_index]);\par
+00053     {\cf19 else}\par
+00054     \{\par
+00055         {\cf19 return} -1;\par
+00056     \}\par
+00057 \}\par
+00058 \par
+00069 Slice<int> intersection_search(\par
+00070     {\cf17 const} Slice<int> &A,\par
+00071     {\cf17 const} Slice<int> &B)\par
+00072 \{\par
+00073     Slice<int> result;\par
+00074     {\cf18 int} left_bound = 0;\par
+00075     {\cf18 int} after_right_bound = 1;\par
+00076     {\cf19 for} ({\cf18 int} i = 0; i < B.used; ++i)\par
+00077     \{\par
+00078         {\cf19 while} (A.array[after_right_bound - 1] < B.array[i] && after_right_bound < A.used)\par
+00079         \{\par
+00080             after_right_bound = (after_right_bound * 2 > A.used) ? A.used : after_right_bound * 2;\par
 00081         \}\par
-00082     \}\par
-00083     {\cf19 return} result;\par
-00084 \};\par
-00085 \par
-00092 {\cf18 int} main()\par
-00093 \{\par
-00094     Slice<int> A;\par
-00095     Slice<int> B;\par
-00096     {\cf18 int} A_len = 0;\par
-00097     cin >> A_len;\par
-00098     {\cf18 int} B_len = 0;\par
-00099     cin >> B_len;\par
-00100     {\cf18 int} tmp = 0;\par
-00101     {\cf19 for} ({\cf18 int} i = 0; i < A_len; ++i)\par
-00102     \{\par
-00103         cin >> tmp;\par
-00104         A.append(tmp);\par
-00105     \}\par
-00106     {\cf19 for} ({\cf18 int} i = 0; i < B_len; ++i)\par
-00107     \{\par
-00108         cin >> tmp;\par
-00109         B.append(tmp);\par
-00110     \}\par
-00111     {\cf17 auto} result = intersection_search(A, B);\par
-00112 \par
-00113     {\cf19 for} ({\cf18 int} i = 0; i < result.used; ++i)\par
-00114     \{\par
-00115         cout << result.array[i];\par
-00116         {\cf19 if} (i != result.used - 1)\par
-00117         \{\par
-00118             cout << {\cf22 " "};\par
-00119         \}\par
-00120         {\cf19 else}\par
-00121         \{\par
-00122             cout << endl;\par
-00123         \}\par
-00124     \}\par
-00125     {\cf19 return} 0;\par
-00126 \}\par
+00082         {\cf18 int} found_index = binary_search(A.array, left_bound, after_right_bound, B.array[i]);\par
+00083         {\cf19 if} (found_index != -1)\par
+00084         \{\par
+00085             left_bound = found_index;\par
+00086             result.append(A.array[found_index]);\par
+00087         \}\par
+00088     \}\par
+00089     {\cf19 return} result;\par
+00090 \};\par
+00091 \par
+00100 {\cf18 int} main()\par
+00101 \{\par
+00102     Slice<int> A;\par
+00103     Slice<int> B;\par
+00104     {\cf18 int} A_len = 0;\par
+00105     cin >> A_len;\par
+00106     {\cf18 int} B_len = 0;\par
+00107     cin >> B_len;\par
+00108     {\cf18 int} tmp = 0;\par
+00109     {\cf19 for} ({\cf18 int} i = 0; i < A_len; ++i)\par
+00110     \{\par
+00111         cin >> tmp;\par
+00112         A.append(tmp);\par
+00113     \}\par
+00114     {\cf19 for} ({\cf18 int} i = 0; i < B_len; ++i)\par
+00115     \{\par
+00116         cin >> tmp;\par
+00117         B.append(tmp);\par
+00118     \}\par
+00119     {\cf17 auto} result = intersection_search(A, B);\par
+00120 \par
+00121     {\cf19 for} ({\cf18 int} i = 0; i < result.used; ++i)\par
+00122     \{\par
+00123         cout << result.array[i];\par
+00124         {\cf19 if} (i != result.used - 1)\par
+00125         \{\par
+00126             cout << {\cf22 " "};\par
+00127         \}\par
+00128         {\cf19 else}\par
+00129         \{\par
+00130             cout << endl;\par
+00131         \}\par
+00132     \}\par
+00133     {\cf19 return} 0;\par
+00134 \}\par
 }
 }

@@ -2,6 +2,8 @@
 @file description.h
 @brief Описание проекта
 @details Этот файл содержит основное описание проекта для Doxygen
+@author Малютин И.Д.
+@date 02.09.2025
 */
 
 /**
@@ -25,11 +27,21 @@
 4. Введите элементы второго массива (отсортированные)
 5. Программа выведет общие элементы
 
+@section hierarchy Иерархия классов
+@dot
+digraph inheritance {
+    node [shape=record, fontname=Helvetica, fontsize=10];
+    Slice [URL="\ref Slice", label="{Slice|+ array : stored_type*\l+ used : int\l+ size : int\l|+ Slice()\l+ Slice(const Slice&)\l+ ~Slice()\l+ append(stored_type)\l}"];
+    UniqueSlice [URL="\ref UniqueSlice", label="{UniqueSlice||+ append_unique(stored_type) : bool\l+ contains(stored_type) : bool\l}"];
+    UniqueSlice -> Slice [arrowhead=onormal];
+}
+@enddot
+
 @ref Slice "Документация класса Slice"
 @ref UniqueSlice "Документация класса UniqueSlice"
 @ref intersection_search "Документация функции поиска пересечения"
 
-@author Разработчик: Малютин И. Д.
+@author Разработчики: Малютин И.Д.
 @version 1.0
 @date 02.09.2025
 

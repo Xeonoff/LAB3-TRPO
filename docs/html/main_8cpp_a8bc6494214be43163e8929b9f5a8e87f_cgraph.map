@@ -1,0 +1,7 @@
+<map id="intersection_search" name="intersection_search">
+<area shape="rect" id="Node000001" title="Поиск пересечения двух отсортированных массивов" alt="" coords="5,31,140,57"/>
+<area shape="rect" id="Node000002" href="$class_slice.html#a6c8490b3899fdd4ab727f585eaaae3de" title="Добавление элемента в массив" alt="" coords="189,5,289,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,31,173,26,174,31,140,36"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#ab33e87bb55990ced676ae01dde6eb624" title="Бинарный поиск в отсортированном массиве" alt="" coords="188,56,290,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,52,173,57,172,62,140,57"/>
+</map>

@@ -1,0 +1,6 @@
+digraph inheritance {
+    node [shape=record, fontname=Helvetica, fontsize=10];
+    Slice [label="{Slice|+ array : stored_type*\l+ used : int\l+ size : int\l|+ Slice()\l+ Slice(const Slice&)\l+ ~Slice()\l+ append(stored_type)\l}"];
+    UniqueSlice [label="{UniqueSlice||+ append_unique(stored_type) : bool\l+ contains(stored_type) : bool\l}"];
+    UniqueSlice -> Slice [arrowhead=onormal];
+}

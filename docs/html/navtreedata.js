@@ -28,6 +28,7 @@ var NAVTREE =
     [ "Введение", "index.html#intro", null ],
     [ "Особенности", "index.html#features", null ],
     [ "Использование", "index.html#usage", null ],
+    [ "Иерархия классов", "index.html#hierarchy", null ],
     [ "Структура файлов", "file_structure.html", null ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],

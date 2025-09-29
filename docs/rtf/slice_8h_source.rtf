@@ -155,83 +155,85 @@ Go to the documentation of this file.\par
 {
 \par
 \pard\plain \s40\li0\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00001 \par
-00006 \par
-00007 {\cf21 #ifndef SLICE_H}\par
-00008 {\cf21 #define SLICE_H}\par
-00009 \par
-00010 {\cf21 #include <iostream>}\par
-00011 {\cf21 #include <cstdlib>}\par
-00012 {\cf21 #include <new>}\par
-00013 \par
-00019 {\cf17 template} <{\cf17 typename} stored_type>\par
-00020 {\cf17 class }Slice\par
-00021 \{\par
-00022 {\cf17 public}:\par
-00023     stored_type *array; \par
-00024     {\cf18 int} used;           \par
-00025     {\cf18 int} size;           \par
-00026 \par
-00027     Slice();\par
-00028     Slice({\cf17 const} Slice &);\par
-00029     ~Slice();\par
+00008 \par
+00009 {\cf21 #ifndef SLICE_H}\par
+00010 {\cf21 #define SLICE_H}\par
+00011 \par
+00012 {\cf21 #include <iostream>}\par
+00013 {\cf21 #include <cstdlib>}\par
+00014 {\cf21 #include <new>}\par
+00015 \par
+00023 {\cf17 template} <{\cf17 typename} stored_type>\par
+00024 {\cf17 class }Slice\par
+00025 \{\par
+00026 {\cf17 public}:\par
+00027     stored_type *array; \par
+00028     {\cf18 int} used;           \par
+00029     {\cf18 int} size;           \par
 00030 \par
-00036     {\cf18 void} append(stored_type element);\par
-00037 \};\par
-00038 \par
-00039 {\cf20 // Реализация шаблонного класса должна быть в заголовочном файле}\par
-00040 {\cf17 template} <{\cf17 typename} stored_type>\par
-00041 Slice<stored_type>::Slice()\par
-00042 \{\par
-00043     {\cf17 const} {\cf18 int} initial_size = 32;\par
-00044     array = (stored_type *)malloc(initial_size * {\cf17 sizeof}(stored_type));\par
-00045     {\cf19 if} (array == {\cf17 nullptr})\par
-00046     \{\par
-00047         {\cf19 throw} std::bad_alloc();\par
-00048     \}\par
-00049     used = 0;\par
-00050     size = initial_size;\par
-00051 \}\par
-00052 \par
-00053 {\cf17 template} <{\cf17 typename} stored_type>\par
-00054 Slice<stored_type>::Slice({\cf17 const} Slice &that)\par
-00055 \{\par
-00056     array = (stored_type *)malloc(that.used * {\cf17 sizeof}(stored_type));\par
-00057     {\cf19 if} (array == {\cf17 nullptr})\par
-00058     \{\par
-00059         {\cf19 throw} std::bad_alloc();\par
-00060     \}\par
-00061     {\cf19 for} ({\cf18 int} i = 0; i < that.used; ++i)\par
-00062     \{\par
-00063         this->array[i] = that.array[i];\par
-00064     \}\par
-00065     this->used = that.used;\par
-00066     this->size = that.used;\par
-00067 \};\par
-00068 \par
-00069 {\cf17 template} <{\cf17 typename} stored_type>\par
-00070 {\cf18 void} Slice<stored_type>::append(stored_type element)\par
-00071 \{\par
-00072     {\cf19 if} (used == size)\par
-00073     \{\par
-00074         {\cf18 int} required_size = size * 2;\par
-00075         {\cf17 auto} new_array = (stored_type *)realloc(array, required_size * {\cf17 sizeof}(stored_type));\par
-00076         {\cf19 if} (new_array == {\cf17 nullptr})\par
-00077         \{\par
-00078             {\cf19 throw} std::bad_alloc();\par
-00079         \}\par
-00080         array = new_array;\par
-00081         size = required_size;\par
+00036     Slice();\par
+00037 \par
+00044     Slice({\cf17 const} Slice &);\par
+00045 \par
+00050     ~Slice();\par
+00051 \par
+00058     {\cf18 void} append(stored_type element);\par
+00059 \};\par
+00060 \par
+00061 {\cf20 // Реализация шаблонного класса должна быть в заголовочном файле}\par
+00062 {\cf17 template} <{\cf17 typename} stored_type>\par
+00063 Slice<stored_type>::Slice()\par
+00064 \{\par
+00065     {\cf17 const} {\cf18 int} initial_size = 32;\par
+00066     array = (stored_type *)malloc(initial_size * {\cf17 sizeof}(stored_type));\par
+00067     {\cf19 if} (array == {\cf17 nullptr})\par
+00068     \{\par
+00069         {\cf19 throw} std::bad_alloc();\par
+00070     \}\par
+00071     used = 0;\par
+00072     size = initial_size;\par
+00073 \}\par
+00074 \par
+00075 {\cf17 template} <{\cf17 typename} stored_type>\par
+00076 Slice<stored_type>::Slice({\cf17 const} Slice &that)\par
+00077 \{\par
+00078     array = (stored_type *)malloc(that.used * {\cf17 sizeof}(stored_type));\par
+00079     {\cf19 if} (array == {\cf17 nullptr})\par
+00080     \{\par
+00081         {\cf19 throw} std::bad_alloc();\par
 00082     \}\par
-00083     array[used] = element;\par
-00084     ++used;\par
-00085 \}\par
-00086 \par
-00087 {\cf17 template} <{\cf17 typename} stored_type>\par
-00088 Slice<stored_type>::~Slice()\par
-00089 \{\par
-00090     free(array);\par
-00091 \}\par
-00092 \par
-00093 {\cf21 #endif }{\cf20 // SLICE_H}\par
+00083     {\cf19 for} ({\cf18 int} i = 0; i < that.used; ++i)\par
+00084     \{\par
+00085         this->array[i] = that.array[i];\par
+00086     \}\par
+00087     this->used = that.used;\par
+00088     this->size = that.used;\par
+00089 \};\par
+00090 \par
+00091 {\cf17 template} <{\cf17 typename} stored_type>\par
+00092 {\cf18 void} Slice<stored_type>::append(stored_type element)\par
+00093 \{\par
+00094     {\cf19 if} (used == size)\par
+00095     \{\par
+00096         {\cf18 int} required_size = size * 2;\par
+00097         {\cf17 auto} new_array = (stored_type *)realloc(array, required_size * {\cf17 sizeof}(stored_type));\par
+00098         {\cf19 if} (new_array == {\cf17 nullptr})\par
+00099         \{\par
+00100             {\cf19 throw} std::bad_alloc();\par
+00101         \}\par
+00102         array = new_array;\par
+00103         size = required_size;\par
+00104     \}\par
+00105     array[used] = element;\par
+00106     ++used;\par
+00107 \}\par
+00108 \par
+00109 {\cf17 template} <{\cf17 typename} stored_type>\par
+00110 Slice<stored_type>::~Slice()\par
+00111 \{\par
+00112     free(array);\par
+00113 \}\par
+00114 \par
+00115 {\cf21 #endif }{\cf20 // SLICE_H}\par
 }
 }

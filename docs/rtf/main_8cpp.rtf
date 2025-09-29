@@ -162,6 +162,13 @@ main.cpp File Reference\par \pard\plain
 {\f2 #include "slice.h"}\par
 {\f2 #include "unique_slice.h"}\par
 }
+{
+\pard\plain \s17\sa60\sb30\widctlpar\qj \fs22\cgrid Include dependency graph for main.cpp:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "main_8cpp__incl.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
+\par
+}
 \pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
 Functions\par
 \pard\plain 
@@ -198,7 +205,13 @@ Detailed Description\par
 Основной файл программы \par
 }{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Содержит функции для поиска пересечения массивов и точку входа в программу \par
-}{
+{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Author\par}\pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+Малютин И.Д. \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Date\par}\pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+02.09.2025 \par
+}}}{
 Definition in file {\b main.cpp}.}\par
 }
 {\pard\widctlpar\brdrb\brdrs\brdrw5\brsp20 \adjustright \par}
@@ -222,7 +235,7 @@ int binary_search (const int *const array, int first_index, int after_last_index
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Бинарный поиск в отсортированном массиве }}\par
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
-{\par
+Реализует классический алгоритм бинарного поиска {\par
 {\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Parameters\par}
 \pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
@@ -255,46 +268,55 @@ Returns\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \s
 Индекс элемента или -1 если не найден \par
 }}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Note\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
-Массив должен быть отсортирован по возрастанию\par
-}}Реализует классический алгоритм бинарного поиска с некоторыми оптимизациями \par
-}{
-Definition at line {\b 23} of file {\b main.cpp}.}\par
+Массив должен быть отсортирован по возрастанию \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Author\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+Малютин И.Д. \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Date\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+02.09.2025 \par
+}}}{
+Definition at line {\b 27} of file {\b main.cpp}.}\par
 {
 \par
-\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00024 \{\par
-00025     {\cf19 if} (first_index == after_last_index)\par
-00026     \{\par
-00027         {\cf19 return} -1;\par
-00028     \}\par
-00029     {\cf19 else} {\cf19 if} (searched_value < array[first_index])\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00028 \{\par
+00029     {\cf19 if} (first_index == after_last_index)\par
 00030     \{\par
 00031         {\cf19 return} -1;\par
 00032     \}\par
-00033     {\cf19 else} {\cf19 if} (array[after_last_index - 1] < searched_value)\par
+00033     {\cf19 else} {\cf19 if} (searched_value < array[first_index])\par
 00034     \{\par
 00035         {\cf19 return} -1;\par
 00036     \}\par
-00037     {\cf19 while} (first_index < after_last_index)\par
+00037     {\cf19 else} {\cf19 if} (array[after_last_index - 1] < searched_value)\par
 00038     \{\par
-00039         {\cf18 int} center = first_index + (after_last_index - first_index) / 2;\par
-00040         {\cf19 if} (searched_value <= array[center])\par
-00041             after_last_index = center;\par
-00042         {\cf19 else}\par
-00043             first_index = center + 1;\par
-00044     \}\par
-00045     {\cf19 if} (array[after_last_index] == searched_value)\par
-00046     \{\par
-00047         {\cf19 return} after_last_index;\par
+00039         {\cf19 return} -1;\par
+00040     \}\par
+00041     {\cf19 while} (first_index < after_last_index)\par
+00042     \{\par
+00043         {\cf18 int} center = first_index + (after_last_index - first_index) / 2;\par
+00044         {\cf19 if} (searched_value <= array[center])\par
+00045             after_last_index = center;\par
+00046         {\cf19 else}\par
+00047             first_index = center + 1;\par
 00048     \}\par
-00049     {\cf19 else}\par
+00049     {\cf19 if} (array[after_last_index] == searched_value)\par
 00050     \{\par
-00051         {\cf19 return} -1;\par
+00051         {\cf19 return} after_last_index;\par
 00052     \}\par
-00053 \}\par
+00053     {\cf19 else}\par
+00054     \{\par
+00055         {\cf19 return} -1;\par
+00056     \}\par
+00057 \}\par
 }
 {
 \ql
 Referenced by {\b intersection_search()}.}\par
+Here is the caller graph for this function:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "main_8cpp_ab33e87bb55990ced676ae01dde6eb624_icgraph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
 }
 {\xe \v intersection_search\:main.cpp}
 {\xe \v main.cpp\:intersection_search}
@@ -311,7 +333,7 @@ Referenced by {\b intersection_search()}.}\par
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Поиск пересечения двух отсортированных массивов }}\par
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
-{\par
+Использует комбинацию экспоненциального и бинарного поиска {\par
 {\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Parameters\par}
 \pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
@@ -332,31 +354,36 @@ Returns\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \s
 {\b Slice<int>} содержащий общие элементы \par
 }}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Note\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
-Оба массива должны быть отсортированы по возрастанию\par
-}}Использует комбинацию экспоненциального и бинарного поиска для оптимизации \par
-}{
-Definition at line {\b 63} of file {\b main.cpp}.}\par
+Оба массива должны быть отсортированы по возрастанию \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Author\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+Малютин И.Д. \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Date\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+02.09.2025 \par
+}}}{
+Definition at line {\b 69} of file {\b main.cpp}.}\par
 {
 \par
-\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00066 \{\par
-00067     Slice<int> result;\par
-00068     {\cf18 int} left_bound = 0;\par
-00069     {\cf18 int} after_right_bound = 1;\par
-00070     {\cf19 for} ({\cf18 int} i = 0; i < B.used; ++i)\par
-00071     \{\par
-00072         {\cf19 while} (A.array[after_right_bound - 1] < B.array[i] && after_right_bound < A.used)\par
-00073         \{\par
-00074             after_right_bound = (after_right_bound * 2 > A.used) ? A.used : after_right_bound * 2;\par
-00075         \}\par
-00076         {\cf18 int} found_index = binary_search(A.array, left_bound, after_right_bound, B.array[i]);\par
-00077         {\cf19 if} (found_index != -1)\par
-00078         \{\par
-00079             left_bound = found_index;\par
-00080             result.append(A.array[found_index]);\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00072 \{\par
+00073     Slice<int> result;\par
+00074     {\cf18 int} left_bound = 0;\par
+00075     {\cf18 int} after_right_bound = 1;\par
+00076     {\cf19 for} ({\cf18 int} i = 0; i < B.used; ++i)\par
+00077     \{\par
+00078         {\cf19 while} (A.array[after_right_bound - 1] < B.array[i] && after_right_bound < A.used)\par
+00079         \{\par
+00080             after_right_bound = (after_right_bound * 2 > A.used) ? A.used : after_right_bound * 2;\par
 00081         \}\par
-00082     \}\par
-00083     {\cf19 return} result;\par
-00084 \};\par
+00082         {\cf18 int} found_index = binary_search(A.array, left_bound, after_right_bound, B.array[i]);\par
+00083         {\cf19 if} (found_index != -1)\par
+00084         \{\par
+00085             left_bound = found_index;\par
+00086             result.append(A.array[found_index]);\par
+00087         \}\par
+00088     \}\par
+00089     {\cf19 return} result;\par
+00090 \};\par
 }
 {
 \ql
@@ -364,6 +391,14 @@ References {\b Slice< stored_type >::append()}, {\b Slice< stored_type >::array}
 {
 \ql
 Referenced by {\b main()}.}\par
+Here is the call graph for this function:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "main_8cpp_a8bc6494214be43163e8929b9f5a8e87f_cgraph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
+Here is the caller graph for this function:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "main_8cpp_a8bc6494214be43163e8929b9f5a8e87f_icgraph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
 }
 {\xe \v main\:main.cpp}
 {\xe \v main.cpp\:main}
@@ -380,55 +415,64 @@ int main ()}}
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
 Точка входа в программу }}\par
 {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
-\par
+Считывает два отсортированных массива и выводит их пересечение \par
 {{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Returns\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
-0 при успешном выполнении\par
-}}Считывает два отсортированных массива и выводит их пересечение \par
-{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+0 при успешном выполнении \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
 Note\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
 Ожидает, что входные массивы отсортированы по возрастанию \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Author\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+Малютин И.Д. \par
+}}{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Date\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+02.09.2025 \par
 }}}{
-Definition at line {\b 92} of file {\b main.cpp}.}\par
+Definition at line {\b 100} of file {\b main.cpp}.}\par
 {
 \par
-\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00093 \{\par
-00094     Slice<int> A;\par
-00095     Slice<int> B;\par
-00096     {\cf18 int} A_len = 0;\par
-00097     cin >> A_len;\par
-00098     {\cf18 int} B_len = 0;\par
-00099     cin >> B_len;\par
-00100     {\cf18 int} tmp = 0;\par
-00101     {\cf19 for} ({\cf18 int} i = 0; i < A_len; ++i)\par
-00102     \{\par
-00103         cin >> tmp;\par
-00104         A.append(tmp);\par
-00105     \}\par
-00106     {\cf19 for} ({\cf18 int} i = 0; i < B_len; ++i)\par
-00107     \{\par
-00108         cin >> tmp;\par
-00109         B.append(tmp);\par
-00110     \}\par
-00111     {\cf17 auto} result = intersection_search(A, B);\par
-00112 \par
-00113     {\cf19 for} ({\cf18 int} i = 0; i < result.used; ++i)\par
-00114     \{\par
-00115         cout << result.array[i];\par
-00116         {\cf19 if} (i != result.used - 1)\par
-00117         \{\par
-00118             cout << {\cf22 " "};\par
-00119         \}\par
-00120         {\cf19 else}\par
-00121         \{\par
-00122             cout << endl;\par
-00123         \}\par
-00124     \}\par
-00125     {\cf19 return} 0;\par
-00126 \}\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00101 \{\par
+00102     Slice<int> A;\par
+00103     Slice<int> B;\par
+00104     {\cf18 int} A_len = 0;\par
+00105     cin >> A_len;\par
+00106     {\cf18 int} B_len = 0;\par
+00107     cin >> B_len;\par
+00108     {\cf18 int} tmp = 0;\par
+00109     {\cf19 for} ({\cf18 int} i = 0; i < A_len; ++i)\par
+00110     \{\par
+00111         cin >> tmp;\par
+00112         A.append(tmp);\par
+00113     \}\par
+00114     {\cf19 for} ({\cf18 int} i = 0; i < B_len; ++i)\par
+00115     \{\par
+00116         cin >> tmp;\par
+00117         B.append(tmp);\par
+00118     \}\par
+00119     {\cf17 auto} result = intersection_search(A, B);\par
+00120 \par
+00121     {\cf19 for} ({\cf18 int} i = 0; i < result.used; ++i)\par
+00122     \{\par
+00123         cout << result.array[i];\par
+00124         {\cf19 if} (i != result.used - 1)\par
+00125         \{\par
+00126             cout << {\cf22 " "};\par
+00127         \}\par
+00128         {\cf19 else}\par
+00129         \{\par
+00130             cout << endl;\par
+00131         \}\par
+00132     \}\par
+00133     {\cf19 return} 0;\par
+00134 \}\par
 }
 {
 \ql
 References {\b Slice< stored_type >::append()}, and {\b intersection_search()}.}\par
+Here is the call graph for this function:{
+\pard\plain 
+\par\pard \qc {\field\flddirty {\*\fldinst INCLUDEPICTURE "main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph.png" \\d \\*MERGEFORMAT}{\fldrslt IMAGE}}\par
+}
 }
 }

@@ -155,46 +155,46 @@ Go to the documentation of this file.\par
 {
 \par
 \pard\plain \s40\li0\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00001 \par
-00006 \par
-00007 {\cf21 #ifndef UNIQUE_SLICE_H}\par
-00008 {\cf21 #define UNIQUE_SLICE_H}\par
-00009 \par
-00010 {\cf21 #include "slice.h"}\par
+00008 \par
+00009 {\cf21 #ifndef UNIQUE_SLICE_H}\par
+00010 {\cf21 #define UNIQUE_SLICE_H}\par
 00011 \par
-00017 {\cf17 template} <{\cf17 typename} stored_type>\par
-00018 {\cf17 class }UniqueSlice : {\cf17 public} Slice<stored_type>\par
-00019 \{\par
-00020 {\cf17 public}:\par
-00027     {\cf18 bool} append_unique(stored_type element);\par
-00028 \par
-00034     {\cf18 bool} contains(stored_type element) {\cf17 const};\par
-00035 \};\par
-00036 \par
-00037 {\cf20 // Реализация методов шаблонного класса}\par
-00038 {\cf17 template} <{\cf17 typename} stored_type>\par
-00039 {\cf18 bool} UniqueSlice<stored_type>::append_unique(stored_type element)\par
-00040 \{\par
-00041     {\cf19 if} (this->contains(element))\par
-00042     \{\par
-00043         {\cf19 return} {\cf17 false};\par
-00044     \}\par
-00045     this->append(element);\par
-00046     {\cf19 return} {\cf17 true};\par
-00047 \}\par
-00048 \par
-00049 {\cf17 template} <{\cf17 typename} stored_type>\par
-00050 {\cf18 bool} UniqueSlice<stored_type>::contains(stored_type element){\cf17  const}\par
-00051 {\cf17 }\{\par
-00052     {\cf19 for} ({\cf18 int} i = 0; i < this->used; ++i)\par
-00053     \{\par
-00054         {\cf19 if} (this->array[i] == element)\par
-00055         \{\par
-00056             {\cf19 return} {\cf17 true};\par
-00057         \}\par
+00012 {\cf21 #include "slice.h"}\par
+00013 \par
+00029 {\cf17 template} <{\cf17 typename} stored_type>\par
+00030 {\cf17 class }UniqueSlice : {\cf17 public} Slice<stored_type>\par
+00031 \{\par
+00032 {\cf17 public}:\par
+00040     {\cf18 bool} append_unique(stored_type element);\par
+00041 \par
+00048     {\cf18 bool} contains(stored_type element) {\cf17 const};\par
+00049 \};\par
+00050 \par
+00051 {\cf20 // Реализация методов шаблонного класса}\par
+00052 {\cf17 template} <{\cf17 typename} stored_type>\par
+00053 {\cf18 bool} UniqueSlice<stored_type>::append_unique(stored_type element)\par
+00054 \{\par
+00055     {\cf19 if} (this->contains(element))\par
+00056     \{\par
+00057         {\cf19 return} {\cf17 false};\par
 00058     \}\par
-00059     {\cf19 return} {\cf17 false};\par
-00060 \}\par
-00061 \par
-00062 {\cf21 #endif }{\cf20 // UNIQUE_SLICE_H}\par
+00059     this->append(element);\par
+00060     {\cf19 return} {\cf17 true};\par
+00061 \}\par
+00062 \par
+00063 {\cf17 template} <{\cf17 typename} stored_type>\par
+00064 {\cf18 bool} UniqueSlice<stored_type>::contains(stored_type element){\cf17  const}\par
+00065 {\cf17 }\{\par
+00066     {\cf19 for} ({\cf18 int} i = 0; i < this->used; ++i)\par
+00067     \{\par
+00068         {\cf19 if} (this->array[i] == element)\par
+00069         \{\par
+00070             {\cf19 return} {\cf17 true};\par
+00071         \}\par
+00072     \}\par
+00073     {\cf19 return} {\cf17 false};\par
+00074 \}\par
+00075 \par
+00076 {\cf21 #endif }{\cf20 // UNIQUE_SLICE_H}\par
 }
 }
